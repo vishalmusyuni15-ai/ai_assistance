@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis AI - System Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="app-body">
+    <div class="background-animation">
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+        <div class="glow-orb orb3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel">
+        <div class="sidebar-header">
+            <div class="jarvis-core mini"></div>
+            <h2>J.A.R.V.I.S.</h2>
+        </div>
+        
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" id="user-avatar" alt="User Avatar">
+            <div class="user-info">
+                <h3 id="display-name">Sir</h3>
+                <span class="status-indicator online">System Online</span>
+            </div>
+            <button id="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-target="chat-view"><i class="fas fa-comment-dots"></i> Terminal</button>
+            <button class="nav-btn" data-target="camera-view"><i class="fas fa-camera"></i> Vision (Face Detect)</button>
+            <button class="nav-btn" data-target="history-view"><i class="fas fa-history"></i> Logs</button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Chat View -->
+        <section id="chat-view" class="view-section active">
+            <div class="chat-container glass-panel">
+                <div class="chat-header">
+                    <div class="sound-wave" id="ai-sound-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <h3>Core AI Interface</h3>
+                </div>
+                
+                <div class="chat-box" id="chat-box">
+                    <div class="message ai">
+                        <div class="avatar"><div class="jarvis-core micro"></div></div>
+                        <div class="bubble">Systems are online. How may I assist you today?</div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <button id="mic-btn" class="cyber-btn icon-btn" title="Voice Command"><i class="fas fa-microphone"></i></button>
+                    <button id="random-search-btn" class="cyber-btn icon-btn" title="Random Search"><i class="fas fa-random"></i></button>
+                    <input type="text" id="chat-input" placeholder="Type a command or say 'Hey Jarvis'..." autocomplete="off">
+                    <button id="send-btn" class="cyber-btn icon-btn" title="Send Command"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div id="listening-indicator" class="hidden">Listening...</div>
+            </div>
+        </section>
+
+        <!-- Camera / Vision View -->
+        <section id="camera-view" class="view-section">
+            <div class="vision-container glass-panel">
+                <div class="vision-header">
+                    <div>
+                        <h3>Visual Diagnostics</h3>
+                        <p class="vision-note">Real-time face analytics with age, emotion, smile detection, eye contact and direction tracking.</p>
+                    </div>
+                    <span id="vision-status" class="vision-status-chip">Camera Offline</span>
+                </div>
+
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    <canvas id="overlay-canvas"></canvas>
+                    <div class="scan-overlay hidden" id="scan-overlay"></div>
+                    <div class="camera-permission" id="camera-permission">Allow camera permission to begin scanning.</div>
+                    <div id="camera-loading" class="loading-indicator hidden">
+                        <div class="loader"></div>
+                        <p>Analyzing face data…</p>
+                    </div>
+                </div>
+
+                <div class="vision-summary-grid">
+                    <div class="vision-card">
+                        <span>Name</span>
+                        <strong id="display-name-card">User</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Age</span>
+                        <strong id="display-age">--</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Gender</span>
+                        <strong id="display-gender">--</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Emotion</span>
+                        <strong id="display-emotion">--</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Confidence</span>
+                        <strong id="display-confidence">--</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Smile</span>
+                        <strong id="display-smile">--</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Eye Contact</span>
+                        <strong id="display-eyecontact">--</strong>
+                    </div>
+                    <div class="vision-card">
+                        <span>Face Direction</span>
+                        <strong id="display-direction">--</strong>
+                    </div>
+                </div>
+
+                <div class="vision-controls">
+                    <button id="start-vision-btn" class="cyber-btn">Start Camera</button>
+                    <button id="scan-face-btn" class="cyber-btn secondary">Scan My Face</button>
+                </div>
+
+                <p class="vision-actions-note">Try voice commands: “Start camera”, “Stop camera”, “Scan my face”.</p>
+            </div>
+        </section>
+
+        <!-- Logs View -->
+        <section id="history-view" class="view-section">
+            <div class="history-container glass-panel">
+                <h3>System Logs</h3>
+                <div class="history-section">
+                    <h4>AI Chat Logs</h4>
+                    <ul id="history-list" class="history-list"></ul>
+                </div>
+                <div class="history-section">
+                    <h4>Face Detection Logs</h4>
+                    <ul id="vision-history-list" class="history-list"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <!-- Load face-api.js from a CDN for the frontend -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1/dist/face-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/speech.js"></script>
+    <script src="js/face.js"></script>
+</body>
+</html>

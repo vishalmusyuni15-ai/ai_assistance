@@ -1,0 +1,11 @@
+{
+  "name": "jarvis-frontend",
+  "version": "1.0.0",
+  "description": "Frontend UI for Jarvis AI Assistant",
+  "scripts": {
+    "dev": "live-server --port=8000"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

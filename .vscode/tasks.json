@@ -1,0 +1,60 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start MongoDB",
+            "type": "shell",
+            "command": "& 'C:\\Program Files\\MongoDB\\Server\\8.3\\bin\\mongod.exe' --dbpath='${workspaceFolder}\\db'",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "group": "jarvis",
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            }
+        },
+        {
+            "label": "Start Backend",
+            "type": "shell",
+            "command": "npm run dev",
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "dependsOn": ["Start MongoDB"],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "group": "jarvis",
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            }
+        },
+        {
+            "label": "Start Frontend",
+            "type": "shell",
+            "command": "npm run dev",
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "group": "jarvis",
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            }
+        },
+        {
+            "label": "Start Jarvis (Full Stack)",
+            "dependsOn": ["Start Backend", "Start Frontend"],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
